@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200347-F9AC-GraphonConnectivityAndMinimumDegreeHittingTimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80",
+      "source": {
+        "revision": "752316cd98cf246783b641f24f8154630695f3d4",
+        "path": "README.md",
+        "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
+        "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $W$ be a fixed connected graphon with $\\lim_{t\\downarrow0}g_W(t)/t=0$. For every fixed integer $K\\ge2$, do the minimum-degree threshold $K$ and vertex $K$-connectivity first occur at the same step of the $W$-random graph process with probability tending to one? In the notation of the paper, is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
+          "title": "Coincidence of connectivity and minimum-degree hitting times in graphon random graphs",
+          "value": "Formalizes the equality of two first hitting times within a single random edge order for connected graphons with a sufficiently small lower tail of the degree distribution."
+        },
+        "zh": {
+          "statement": "设 $W$ 是固定的连通图核，满足 $\\lim_{t\\downarrow0}g_W(t)/t=0$。对每个固定整数 $K\\ge2$，在 $W$ 随机图过程中，最小度首次达到 $K$ 与图首次达到顶点 $K$ 连通是否以趋于一的概率发生在同一步？用论文的记号，是否有\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
+          "title": "图核随机图过程的高阶连通性与最小度命中时间重合",
+          "value": "在满足度分布低尾条件的连通图核中，形式化同一随机边序下两个首次命中时间的重合。"
+        }
+      }
+    }
+  }
 }
