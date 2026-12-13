@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graphon is a symmetric Lebesgue-measurable function $W\\colon[0,1]^2\\to[0,1]$.",
+      "id": "graphon-domain",
+      "lean_fragment": "∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda$ for Lebesgue measure, $d_W(x)=\\int_0^1 W(x,y)\\,dy$, and $g_W(t)=\\lambda\\{x\\in[0,1]\\mid d_W(x)\\le t\\}$.",
+      "id": "degree-distribution",
+      "lean_fragment": "noncomputable def wpGraphonDegree (W : I → I → I) (x : I) : ℝ :=\n  ∫ y, (W x y : ℝ) ∂(volume : Measure I)\n\nnoncomputable def wpGraphonTail (W : I → I → I) (t : ℝ) : ℝ :=\n  (volume : Measure I).real {x | wpGraphonDegree W x ≤ t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $W$ connected if for every measurable $A\\subseteq[0,1]$ with $0<\\lambda(A)<1$, the integral of $W$ over $A\\times([0,1]\\setminus A)$ is positive.",
+      "id": "connected-graphon",
+      "lean_fragment": "noncomputable def wpGraphonCutMass (W : I → I → I) (A B : Set I) : ℝ≥0∞ :=\n  ∫⁻ x in A, ∫⁻ y in B, ENNReal.ofReal (W x y : ℝ)\n\ndef wpGraphonConnected (W : I → I → I) : Prop :=\n  ∀ A : Set I, MeasurableSet A → 0 < (volume : Measure I) A →\n    0 < (volume : Measure I) Aᶜ → 0 < wpGraphonCutMass W A Aᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sample $n$ independent uniform types $X_1,\\ldots,X_n$ from $[0,1]$.",
+      "id": "sampling-law",
+      "lean_fragment": "abbrev wpGraphonMarks (n : ℕ) := Sym2 (Fin n) → I\n\nabbrev wpGraphonOutcome (n : ℕ) := ((Fin n → I) × wpGraphonMarks n) × wpGraphonMarks n\n\nnoncomputable def wpGraphonLaw (n : ℕ) : Measure (wpGraphonOutcome n) :=\n  let types := Measure.pi (fun _ : Fin n => (volume : Measure I))\n  let marks := Measure.pi (fun _ : Sym2 (Fin n) => (volume : Measure I))\n  (types.prod marks).prod marks",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional on the types, include each unordered pair $\\{i,j\\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$.",
+      "id": "conditional-host",
+      "lean_fragment": "def wpGraphonHost {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (ω : wpGraphonOutcome n) : SimpleGraph (Fin n) where\n  Adj i j := ω.1.2 s(i, j) ≤ W (ω.1.1 i) (ω.1.1 j) ∧ i ≠ j\n  symm := by\n    intro i j h\n    refine ⟨?_, h.2.symm⟩\n    rw [Sym2.eq_swap, hSym (ω.1.1 j) (ω.1.1 i)]\n    exact h.1\n  loopless := fun i h => h.2 rfl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\\le k\\le |E(G(n,W))|$.",
+      "id": "conditional-prefix",
+      "lean_fragment": "noncomputable def wpGraphonPrefix {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (k : ℕ) : SimpleGraph (Fin n) := by\n  classical\n  let enumerate := (Fintype.equivFin G.edgeSet).symm\n  let order := (Tuple.sort (fun i => priorities (enumerate i))).trans enumerate\n  exact SimpleGraph.fromEdgeSet\n    {e | ∃ i : Fin (Fintype.card G.edgeSet), (i : ℕ) < k ∧ (order i : Sym2 (Fin n)) = e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\tau_K(W)$ is the first index at which every vertex has degree at least $K$.",
+      "id": "minimum-degree-hit",
+      "lean_fragment": "def wpGraphonDegreeStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧\n    ∀ v, K ≤ ((wpGraphonPrefix G priorities k).neighborSet v).ncard}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is vertex $K$-connected if it has more than $K$ vertices and remains connected after deletion of any set of fewer than $K$ vertices. Its first such index is $\\tau_{K\\text{-conn}}(W)$.",
+      "id": "vertex-connectivity-hit",
+      "lean_fragment": "def wpGraphonConnectivityStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧ K < n ∧\n    ∀ T : Set (Fin n), T.ncard < K → ((wpGraphonPrefix G priorities k).induce Tᶜ).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be a fixed connected graphon with $\\lim_{t\\downarrow0}g_W(t)/t=0$. For every fixed integer $K\\ge2$, do the minimum-degree threshold $K$ and vertex $K$-connectivity first occur at the same step of the $W$-random graph process with probability tending to one? In the notation of the paper, is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
+      "id": "coincident-hitting-limit",
+      "lean_fragment": "def wpGraphonCoincidentHits {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (K : ℕ) : Set (wpGraphonOutcome n) :=\n  {ω | let G := wpGraphonHost W hSym ω\n       ∃ k, IsLeast (wpGraphonDegreeStages G ω.2 K) k ∧\n         IsLeast (wpGraphonConnectivityStages G ω.2 K) k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →\n    wpGraphonTail W =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) →\n    ∀ K : ℕ, 2 ≤ K →\n      Tendsto (fun n => (wpGraphonLaw n).real (wpGraphonCoincidentHits W hSym K)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-752316cd98cf246783b641f24f8154630695f3d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the probability of a common first finite index for the two properties in a single uniformly ordered host. It specifies all connectivity levels of at least two and the graphon lower-tail hypothesis.",
+      "credit": "Constanza Gacitúa Fuentes, Marcos Kiwi, and Matías Pavez-Signé posed Conjecture Five point One in their first preprint and proved the level-one case there. Trureturing contributors established the same ordered-host conclusion for each fixed level using independent edge priorities.",
+      "motivation": "In a graph sampled from a graphon, reaching a prescribed minimum degree is a necessary condition for reaching the same level of vertex connectivity. The question is whether the very edge that completes the degree requirement also completes vertex connectivity, with probability tending to one.",
+      "statement": "Let $W$ be a fixed connected graphon with $\\lim_{t\\downarrow0}g_W(t)/t=0$. For every fixed integer $K\\ge2$, do the minimum-degree threshold $K$ and vertex $K$-connectivity first occur at the same step of the $W$-random graph process with probability tending to one? In the notation of the paper, is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
+      "title": "Coincidence of connectivity and minimum-degree hitting times in graphon random graphs"
+    },
+    "zh": {
+      "contribution": "本题在 Lean 中固定同一个宿主图的均匀随机边序，并陈述最小度与顶点连通性具有共同有限首次命中下标的概率极限。目标保留图核度分布的低尾假设和所有至少为二的固定级别。",
+      "credit": "Constanza Gacitúa Fuentes、Marcos Kiwi 和 Matías Pavez-Signé 在第一版预印本中提出猜想五点一，并在同一论文中证明了一级连通性的情形。Trureturing 贡献者借助独立的边优先级，证明了同一宿主图过程中各固定级别的结论。",
+      "motivation": "在图核随机图的揭边过程中，达到指定的最小度是达到同一级别顶点连通性的必要条件。猜想询问，使最小度达到门槛的那条边是否也会使顶点连通性达标，并且这种情况的概率是否随顶点数增加而趋于一。",
+      "statement": "设 $W$ 是固定的连通图核，满足 $\\lim_{t\\downarrow0}g_W(t)/t=0$。对每个固定整数 $K\\ge2$，在 $W$ 随机图过程中，最小度首次达到 $K$ 与图首次达到顶点 $K$ 连通是否以趋于一的概率发生在同一步？用论文的记号，是否有\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
+      "title": "图核随机图过程的高阶连通性与最小度命中时间重合"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200347-F9AC-GraphonConnectivityAndMinimumDegreeHittingTimes",
+  "review_scope": {
+    "boundary_cases": "The process includes the empty prefix and the full host. Stage sets can be empty. Ties are null, and the vertex count eventually exceeds each fixed threshold.",
+    "correspondence": {
+      "conclusion": "The probability that the first degree hit and the first vertex-connectivity hit have the same finite prefix index tends to one.",
+      "correspondence": "Borel representatives preserve the graphon law, cut integrals and degree tail. The degree divergence in Theorem One point One part b makes the common finite event equivalent at the stated limit to equality of extended hitting times.",
+      "definitions": "Uniform types, independent selectors on unordered pairs, and independent priorities produce a sampled host with a uniform conditional edge order. The stage sets read both properties on its prefixes.",
+      "hypotheses": "The graphon is fixed, connected, symmetric, and jointly measurable. The lower-tail ratio tends to zero from the right, and the connectivity threshold is a fixed integer of at least two.",
+      "reviewer": "site-review-s0Gn5O28ebgiejJ1gl6WcJSFkoAz4TrjPcZ68TODYcc",
+      "scope": "The quantifier covers each fixed connectivity level of at least two in the ordered sampled host. Separate questions in the paper concern Hamiltonicity and localization of the level-one transition.",
+      "source_statement": "The target represents Conjecture Five point One, Section Five, page twenty-nine of the first preprint by Gacitúa Fuentes, Kiwi, and Pavez-Signé."
+    },
+    "dependencies": "The target uses Mathlib measure, graph, sorting, and asymptotic definitions. The source correspondence uses Fubini and the conditional uniform order law, with the paper’s minimum-degree theorem supplying the extended-time equivalence.",
+    "domains": "The graphon and all marks take values on the closed unit interval. At each natural sample size the graph has a finite vertex set, and valid times are natural indices up to the edge count.",
+    "nonvacuity": "The constant graphon of value one is connected with vanishing lower tail near zero. Under the stated tail condition every fixed minimum-degree bound is reached with probability tending to one.",
+    "preparer": "site-publication-752316cd98cf246783b641f24f8154630695f3d4",
+    "reviewer": "site-review-s0Gn5O28ebgiejJ1gl6WcJSFkoAz4TrjPcZ68TODYcc",
+    "source_sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+    "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Constanza Gacitúa Fuentes",
+      "Marcos Kiwi",
+      "Matías Pavez-Signé"
+    ],
+    "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
+    "path": "README.md",
+    "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process.",
+    "revision": "752316cd98cf246783b641f24f8154630695f3d4",
+    "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570"
+  },
+  "source_digest": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+  "sources": {
+    "README.md": {
+      "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter MeasureTheory Set\nopen scoped Asymptotics ENNReal Topology unitInterval\n\nabbrev wpGraphonMarks (n : ℕ) := Sym2 (Fin n) → I\n\nabbrev wpGraphonOutcome (n : ℕ) := ((Fin n → I) × wpGraphonMarks n) × wpGraphonMarks n\n\nnoncomputable def wpGraphonLaw (n : ℕ) : Measure (wpGraphonOutcome n) :=\n  let types := Measure.pi (fun _ : Fin n => (volume : Measure I))\n  let marks := Measure.pi (fun _ : Sym2 (Fin n) => (volume : Measure I))\n  (types.prod marks).prod marks\n\nnoncomputable def wpGraphonDegree (W : I → I → I) (x : I) : ℝ :=\n  ∫ y, (W x y : ℝ) ∂(volume : Measure I)\n\nnoncomputable def wpGraphonTail (W : I → I → I) (t : ℝ) : ℝ :=\n  (volume : Measure I).real {x | wpGraphonDegree W x ≤ t}\n\nnoncomputable def wpGraphonCutMass (W : I → I → I) (A B : Set I) : ℝ≥0∞ :=\n  ∫⁻ x in A, ∫⁻ y in B, ENNReal.ofReal (W x y : ℝ)\n\ndef wpGraphonConnected (W : I → I → I) : Prop :=\n  ∀ A : Set I, MeasurableSet A → 0 < (volume : Measure I) A →\n    0 < (volume : Measure I) Aᶜ → 0 < wpGraphonCutMass W A Aᶜ\n\ndef wpGraphonHost {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (ω : wpGraphonOutcome n) : SimpleGraph (Fin n) where\n  Adj i j := ω.1.2 s(i, j) ≤ W (ω.1.1 i) (ω.1.1 j) ∧ i ≠ j\n  symm := by\n    intro i j h\n    refine ⟨?_, h.2.symm⟩\n    rw [Sym2.eq_swap, hSym (ω.1.1 j) (ω.1.1 i)]\n    exact h.1\n  loopless := fun i h => h.2 rfl\n\nnoncomputable def wpGraphonHostSize {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact Fintype.card G.edgeSet\n\nnoncomputable def wpGraphonPrefix {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (k : ℕ) : SimpleGraph (Fin n) := by\n  classical\n  let enumerate := (Fintype.equivFin G.edgeSet).symm\n  let order := (Tuple.sort (fun i => priorities (enumerate i))).trans enumerate\n  exact SimpleGraph.fromEdgeSet\n    {e | ∃ i : Fin (Fintype.card G.edgeSet), (i : ℕ) < k ∧ (order i : Sym2 (Fin n)) = e}\n\ndef wpGraphonDegreeStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧\n    ∀ v, K ≤ ((wpGraphonPrefix G priorities k).neighborSet v).ncard}\n\ndef wpGraphonConnectivityStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧ K < n ∧\n    ∀ T : Set (Fin n), T.ncard < K → ((wpGraphonPrefix G priorities k).induce Tᶜ).Connected}\n\ndef wpGraphonCoincidentHits {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (K : ℕ) : Set (wpGraphonOutcome n) :=\n  {ω | let G := wpGraphonHost W hSym ω\n       ∃ k, IsLeast (wpGraphonDegreeStages G ω.2 K) k ∧\n         IsLeast (wpGraphonConnectivityStages G ω.2 K) k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →\n    wpGraphonTail W =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) →\n    ∀ K : ℕ, 2 ≤ K →\n      Tendsto (fun n => (wpGraphonLaw n).real (wpGraphonCoincidentHits W hSym K)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80"
+  },
+  "target_id": "proposition"
+}

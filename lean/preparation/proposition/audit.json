@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For each distinct vertex pair the type pair has product uniform law. The union of its null exception over all finitely many pairs has probability zero.",
+      "clause": "graphon-domain",
+      "conclusion": "Agreement almost everywhere preserves the marginal degree distribution, cut integrals, and the ordered-host law for each finite sample size.",
+      "definitions": "The subtype I models the closed unit interval for both inputs and the output. Joint measurability is applied to the uncurried graphon.",
+      "dependencies": "The reduction uses completion of Borel Lebesgue measure, Fubini for row integrals, and the product distribution of each distinct type pair.",
+      "hypotheses": "A symmetric Lebesgue-measurable graphon has a unit-interval-valued Borel representative, which can be made pointwise symmetric by averaging it with its transpose.",
+      "nonvacuity": "The constant graphon with value one is admissible, so the quantified graphon class contains a connected example satisfying the lower-tail condition.",
+      "quantifiers": "The target quantifies over each fixed graphon and requires pointwise symmetry for all pairs of types.",
+      "scope_and_credit": "The definition and sampling convention are those of Gacitúa Fuentes, Kiwi, and Pavez-Signé on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-sided small-degree asymptotic later uses positive thresholds, while the same definition also applies at zero.",
+      "clause": "degree-distribution",
+      "conclusion": "The comparison in the sublevel set is weak, so a type whose degree equals the threshold contributes to the lower tail.",
+      "definitions": "The row integral uses uniform volume on the unit interval, and the real-valued volume of the row-degree sublevel set is the cumulative lower tail.",
+      "dependencies": "The definitions use real integration and the real value of a finite Lebesgue measure. Fubini gives invariance of the tail under an almost-everywhere version change.",
+      "hypotheses": "Joint measurability and the bounded codomain justify the integral and the probability interpretation of the sublevel set.",
+      "nonvacuity": "For the constant graphon of value one, the row degree equals one and the sublevel set is empty for every threshold below one.",
+      "quantifiers": "Each row has a real degree indexed by its type, and each real threshold defines a set of low-degree types.",
+      "scope_and_credit": "The degree and its cumulative lower tail are defined together on page two of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Null sides are excluded by the original condition. Each Lebesgue-measurable cut agrees almost everywhere with a Borel cut, preserving side measures and cut mass.",
+      "clause": "connected-graphon",
+      "conclusion": "For a nonnegative measurable graphon, positive cut mass is equivalent to the graphon failing to vanish almost everywhere across that cut.",
+      "definitions": "Cut mass is the iterated integral of the nonnegative graphon on the set and its complement.",
+      "dependencies": "The equivalence uses the measure of a complement, completion of Borel measure, and the zero-integral criterion for nonnegative functions.",
+      "hypotheses": "The unit interval has total volume one, so positivity of both sides corresponds to the measure of the set lying strictly between zero and one.",
+      "nonvacuity": "The constant graphon of value one has positive cross mass for every cut with both sides of positive measure.",
+      "quantifiers": "Every measurable subset with both sides of the cut having positive volume must have positive cross mass.",
+      "scope_and_credit": "The original connectedness condition is stated in subsection one point two on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unordered-pair indexing includes diagonal marks. Both graph constructions ignore the diagonal when deciding whether an edge exists.",
+      "clause": "sampling-law",
+      "conclusion": "The first mark block samples the host. The second block supplies priorities for the edge order within the same outcome.",
+      "definitions": "The finite product law gives independent uniform types and gives two mutually independent blocks of uniform marks, independent of the types.",
+      "dependencies": "The correspondence uses the finite product measure and independence of projections onto disjoint blocks.",
+      "hypotheses": "Every coordinate uses volume on the unit interval, a probability measure, and the product is taken anew for each sample size.",
+      "nonvacuity": "Each finite product has total mass one, including empty factors, so the limit concerns probabilities under genuine sample laws.",
+      "quantifiers": "For each natural sample size, the law uses one type coordinate per vertex and two mark coordinates per unordered pair.",
+      "scope_and_credit": "Page one specifies independent uniform types, and page four specifies a conditional uniform order on the retained edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At graphon value zero the mark equals zero only on a null event. At value one the test always retains the pair.",
+      "clause": "conditional-host",
+      "conclusion": "The test has conditional probability equal to the graphon value. Distinct unordered edge tests are independent given the type vector.",
+      "definitions": "An edge is present when its host mark is at most the graphon value at its endpoint types. Endpoints are required to be distinct.",
+      "dependencies": "The test uses the length of a closed unit-interval subinterval, atomlessness at the endpoints, and the independence from the product law.",
+      "hypotheses": "The graphon is symmetric, so the edge test agrees when endpoints are exchanged, and the edge index is the same unordered pair.",
+      "nonvacuity": "The graphon of value one gives a complete host almost surely, confirming that the random-host definition includes classical complete-host sampling.",
+      "quantifiers": "Conditional on the entire type vector, every distinct unordered pair is tested against its own independent uniform mark.",
+      "scope_and_credit": "The host model is the vertex-generating and edge-generating construction on page one of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the prefix is empty, and at the host size the entire host is exposed. Any fixed tie resolution affects only a null event.",
+      "clause": "conditional-prefix",
+      "conclusion": "By exchangeability, each realized host edge order has conditional probability one divided by the factorial of the number of host edges.",
+      "definitions": "The prefix contains exactly the realized edges whose positions in the priority-sorted enumeration are below the given index.",
+      "dependencies": "The conditional order identity is recorded at line eight hundred thirty-six of the fixed PriorityProcess file. It explains the Mathlib sorting construction used in the target.",
+      "hypotheses": "The priority marks are independent of the host and have continuous uniform distribution, so ties have probability zero.",
+      "nonvacuity": "An empty host has a single empty permutation, which the same definition treats consistently.",
+      "quantifiers": "For each realized host, the same sorted edge order supplies every prefix from the empty prefix through the last host edge.",
+      "scope_and_credit": "The uniform ordering of the sampled host is specified on page four. The Hladký and Viswanathan question on page five concerns a different edge sampling process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stage set has no least element. Extending the graph process by repeating the full host past its last edge cannot create a new first hit.",
+      "clause": "minimum-degree-hit",
+      "conclusion": "A least element of the stage set is exactly the first prefix whose minimum degree is at least the chosen threshold.",
+      "definitions": "The degree of a finite simple graph vertex is the cardinality of its neighbor set. The stage set records the indices satisfying that lower bound.",
+      "dependencies": "The correspondence uses finite neighbor cardinality, the total ordering of natural indices, and the definition of a least element.",
+      "hypotheses": "The index is at most the number of edges of the realized host, and the threshold is fixed as the sample size increases.",
+      "nonvacuity": "Theorem One point One part b implies that a fixed minimum degree is reached in the host with probability tending to one.",
+      "quantifiers": "At each valid index the bound on the degree must hold for every vertex of the same prefix graph.",
+      "scope_and_credit": "The hitting time and its infinite-value convention come from pages four and five, with the higher level specified on page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size guard enforces the usual vertex-connectivity convention on small graphs. For every fixed threshold it holds for all sufficiently large sample sizes.",
+      "clause": "vertex-connectivity-hit",
+      "conclusion": "A least element of these stages is exactly the first prefix that is vertex connected at the prescribed level.",
+      "definitions": "The finite vertex set after deletion is the complement of the removed set, and connectivity is imposed on its induced graph.",
+      "dependencies": "The graph construction uses induced-subgraph connectivity. Removal of at most the upstream parameter is equivalent to removal of fewer than the parameter plus one.",
+      "hypotheses": "The graph has strictly more vertices than the connectivity threshold, and the index is within the ordered host.",
+      "nonvacuity": "A complete graph on more vertices than the threshold remains connected after deleting fewer than that many vertices.",
+      "quantifiers": "Each index must satisfy the connectivity requirement for every set of fewer than the fixed number of vertices.",
+      "scope_and_credit": "Page twenty-nine defines the vertex-connectivity hit. Page twenty-three discusses connectivity of the final host, which leaves the first index to be determined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing equality when both hits are infinite changes probabilities by at most the probability that the minimum-degree hit is infinite. That probability tends to zero by Theorem One point One part b.",
+      "clause": "coincident-hitting-limit",
+      "conclusion": "The real probability of a common finite index tends to one. This affirms the equality in Conjecture Five point One.",
+      "definitions": "The lower-tail ratio tending to zero from the right is the little-o hypothesis. Two least-element predicates at the same index express a common finite first hit.",
+      "dependencies": "The same sample law determines both times. Finiteness of the possible host graphs and edge orders gives measurability of the event via finite unions of measurable mark comparisons.",
+      "hypotheses": "Symmetry, measurability, graphon connectivity, and the vanishing lower-tail ratio are the stated premises of the ordered-host conjecture.",
+      "nonvacuity": "The size restriction is eventually automatic, and the constant graphon of value one supplies admissible instances of every fixed threshold.",
+      "quantifiers": "For each fixed connected graphon and each fixed natural threshold at least two, the limit is taken over the number of vertices.",
+      "scope_and_credit": "The conjecture belongs to Gacitúa Fuentes, Kiwi, and Pavez-Signé. Their paper proves the level-one case. The separate fixed Trureturing priority theorem proves the higher-level direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7128f9c5bf31a73f4de4537d63eb333056d503bc9ab8416bb751ac0e5dac348",
+  "repository": "lean4human/L4H-20261213-200347-F9AC-GraphonConnectivityAndMinimumDegreeHittingTimes",
+  "reviewer_operation": "site-review-s0Gn5O28ebgiejJ1gl6WcJSFkoAz4TrjPcZ68TODYcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors state the complete conjecture on page twenty-nine. Pages one and two define the graphon, host, and degree tail. Pages four and five fix the host ordering, connectedness, and the infinite-time convention. The target accounts for those assumptions and the full probability limit for every fixed level at least two. Theorem One point One part b supplies equivalence between equality of extended times and a common finite first hit at the stated limit.",
+  "source_digest": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+  "target_id": "proposition"
+}
