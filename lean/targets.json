@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80",
-      "source": {
-        "revision": "752316cd98cf246783b641f24f8154630695f3d4",
-        "path": "README.md",
-        "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
-        "authors": [
-          "Constanza Gacitúa Fuentes",
-          "Marcos Kiwi",
-          "Matías Pavez-Signé"
-        ],
-        "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
-        "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process."
-      },
       "reading": {
         "en": {
           "statement": "Let $W$ be a fixed connected graphon with $\\lim_{t\\downarrow0}g_W(t)/t=0$. For every fixed integer $K\\ge2$, do the minimum-degree threshold $K$ and vertex $K$-connectivity first occur at the same step of the $W$-random graph process with probability tending to one? In the notation of the paper, is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
@@ -37,7 +23,45 @@
           "title": "图核随机图过程的高阶连通性与最小度命中时间重合",
           "value": "在满足度分布低尾条件的连通图核中，形式化同一随机边序下两个首次命中时间的重合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The process includes the empty prefix and the full host. Stage sets can be empty. Ties are null, and the vertex count eventually exceeds each fixed threshold.",
+        "correspondence": {
+          "conclusion": "The probability that the first degree hit and the first vertex-connectivity hit have the same finite prefix index tends to one.",
+          "correspondence": "Borel representatives preserve the graphon law, cut integrals and degree tail. The degree divergence in Theorem One point One part b makes the common finite event equivalent at the stated limit to equality of extended hitting times.",
+          "definitions": "Uniform types, independent selectors on unordered pairs, and independent priorities produce a sampled host with a uniform conditional edge order. The stage sets read both properties on its prefixes.",
+          "hypotheses": "The graphon is fixed, connected, symmetric, and jointly measurable. The lower-tail ratio tends to zero from the right, and the connectivity threshold is a fixed integer of at least two.",
+          "reviewer": "site-review-s0Gn5O28ebgiejJ1gl6WcJSFkoAz4TrjPcZ68TODYcc",
+          "scope": "The quantifier covers each fixed connectivity level of at least two in the ordered sampled host. Separate questions in the paper concern Hamiltonicity and localization of the level-one transition.",
+          "source_statement": "The target represents Conjecture Five point One, Section Five, page twenty-nine of the first preprint by Gacitúa Fuentes, Kiwi, and Pavez-Signé."
+        },
+        "dependencies": "The target uses Mathlib measure, graph, sorting, and asymptotic definitions. The source correspondence uses Fubini and the conditional uniform order law, with the paper’s minimum-degree theorem supplying the extended-time equivalence.",
+        "domains": "The graphon and all marks take values on the closed unit interval. At each natural sample size the graph has a finite vertex set, and valid times are natural indices up to the edge count.",
+        "evidence": {
+          "audit_sha256": "ae63155b88df69e6c889913347f313580151fa50b4a5b361408c69a784dba086",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7128f9c5bf31a73f4de4537d63eb333056d503bc9ab8416bb751ac0e5dac348"
+        },
+        "nonvacuity": "The constant graphon of value one is connected with vanishing lower tail near zero. Under the stated tail condition every fixed minimum-degree bound is reached with probability tending to one.",
+        "preparer": "site-publication-752316cd98cf246783b641f24f8154630695f3d4",
+        "reviewer": "site-review-s0Gn5O28ebgiejJ1gl6WcJSFkoAz4TrjPcZ68TODYcc",
+        "source_sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+        "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80"
+      },
+      "source": {
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
+        "path": "README.md",
+        "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process.",
+        "revision": "752316cd98cf246783b641f24f8154630695f3d4",
+        "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570"
+      },
+      "state": "ready",
+      "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80"
     }
   }
 }
