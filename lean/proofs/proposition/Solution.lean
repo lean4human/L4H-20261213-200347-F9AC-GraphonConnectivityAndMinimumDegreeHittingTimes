@@ -10,7 +10,7 @@ open scoped Asymptotics ENNReal Topology unitInterval
 
 The convergence theorem is
 `D5.S3.Combinatorics.Graph.Graphon.graphon_priority_coincidentHits_tendsto_one`.
-https://github.com/the-omega-institute/trureturing/blob/3b461d0bd2ce2178c3804e4a5ae7a24deeaac162/D5/S3/Combinatorics/Graph/Graphon/PriorityProcess.lean#L853-L879
+https://github.com/the-omega-institute/trureturing/blob/3b461d0bd2ce2178c3804e4a5ae7a24deeaac162/D5/S3/Combinatorics/Graph/Graphon/PriorityProcess.lean
 -/
 theorem wishpool_solution : wishpool_target_prop := by
   classical
