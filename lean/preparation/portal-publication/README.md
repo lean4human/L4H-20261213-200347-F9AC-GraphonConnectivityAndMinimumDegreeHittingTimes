@@ -24,3 +24,18 @@ The portal freezes the statement below and registers the exact [Lean target](../
     Sample $n$ independent uniform types $X_1,\ldots,X_n$ from $[0,1]$. Conditional on the types, include each unordered pair $\{i,j\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$. Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\le k\le |E(G(n,W))|$. The hitting time of a property is its first such index, with value $+\infty$ when the property is never reached.
     
     Here $\tau_K(W)$ is the first index at which every vertex has degree at least $K$. A graph is vertex $K$-connected if it has more than $K$ vertices and remains connected after deletion of any set of fewer than $K$ vertices. Its first such index is $\tau_{K\text{-conn}}(W)$. The minimum-degree hitting time is finite with probability tending to one under the lower-tail hypothesis, by Theorem 1.1(b).
+
+## Source attribution
+
+Authors: Constanza Gacitúa Fuentes, Marcos Kiwi, Matías Pavez-Signé
+
+Location: Section Five, page twenty-nine, Conjecture Five point One.
+
+The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process.
+
+Previous manuscript commit: `752316cd98cf246783b641f24f8154630695f3d4`
+
+## 中文题面
+
+设 $W$ 是固定的连通图核，满足 $\lim_{t\downarrow0}g_W(t)/t=0$。对每个固定整数 $K\ge2$，在 $W$ 随机图过程中，最小度首次达到 $K$ 与图首次达到顶点 $K$ 连通是否以趋于一的概率发生在同一步？用论文的记号，是否有
+$$\lim_{n\to\infty}\Pr\!\bigl(\tau_{K\text{-conn}}(W)=\tau_K(W)\bigr)=1?$$

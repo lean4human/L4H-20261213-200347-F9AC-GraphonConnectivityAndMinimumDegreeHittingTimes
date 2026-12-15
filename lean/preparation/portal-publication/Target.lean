@@ -28,12 +28,12 @@ def wpGraphonConnected (W : I → I → I) : Prop :=
 def wpGraphonHost {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)
     (ω : wpGraphonOutcome n) : SimpleGraph (Fin n) where
   Adj i j := ω.1.2 s(i, j) ≤ W (ω.1.1 i) (ω.1.1 j) ∧ i ≠ j
-  symm := by
+  symm := ⟨by
     intro i j h
     refine ⟨?_, h.2.symm⟩
     rw [Sym2.eq_swap, hSym (ω.1.1 j) (ω.1.1 i)]
-    exact h.1
-  loopless := fun i h => h.2 rfl
+    exact h.1⟩
+  loopless := ⟨fun i h => h.2 rfl⟩
 
 noncomputable def wpGraphonHostSize {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by
   classical
