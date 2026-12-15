@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "b09fe2d41b3078246414f64a6df45a55767e09fdab276e330ccaa23d02d91e80",
+      "target_digest": "d528ff791bade080b6047c38bb400e4bab98bb17994844802389b9a3041a3d61",
       "source": {
-        "revision": "752316cd98cf246783b641f24f8154630695f3d4",
+        "revision": "fb1b0dac6df97646a3531f94b6d7d7226692112e",
         "path": "README.md",
-        "sha256": "1a8e1ab34982977ed5f56e99e8256854bb1912fd6d1d3b2d6bd27e29c7f53570",
+        "sha256": "e8b4a43a37d06aa44db244581ca62b35cf377a4ccbe7ca0ddc8569aedee34678",
         "authors": [
           "Constanza Gacitúa Fuentes",
           "Marcos Kiwi",
