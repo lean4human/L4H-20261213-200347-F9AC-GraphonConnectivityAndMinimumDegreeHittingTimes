@@ -21,36 +21,36 @@ theorem wishpool_solution : wishpool_target_prop := by
     omega
   have hDeletionSize (m : ℕ) : m ≤ r ↔ m < K := by omega
   have hKernel : KernelConnected (volume : Measure I) (graphonKernel W) := by
-    first
-    | exact hConn
-    | unfold KernelConnected
-      intro A hA hLeft hRight
-      have hPositive : 0 < (volume : Measure I) A := by
-        first
-        | exact hLeft
-        | exact lt_of_le_of_ne (zero_le _) (Ne.symm hLeft)
-      have hComplement : 0 < (volume : Measure I) Aᶜ := by
-        first
-        | exact hRight
-        | exact lt_of_le_of_ne (zero_le _) (Ne.symm hRight)
-        | rw [measure_compl hA (measure_ne_top (volume : Measure I) A)]
-          apply tsub_pos_iff_lt.mpr
-          simpa only [measure_univ] using hRight
-      have hCut : 0 < ∫⁻ x in A, ∫⁻ y in Aᶜ, graphonKernel W x y := by
-        simpa only [wpGraphonCutMass, graphonKernel] using hConn A hA hPositive hComplement
-      first
-      | exact hCut
-      | exact ne_of_gt hCut
-      | change 0 < ∫⁻ z in A ×ˢ Aᶜ, graphonKernel W z.1 z.2
-          ∂((volume : Measure I).prod volume)
-        have hMeas : Measurable (fun z : I × I => graphonKernel W z.1 z.2) := by
-          simpa only [graphonKernel, Function.uncurry] using
-            ENNReal.measurable_ofReal.comp (continuous_subtype_val.measurable.comp hW)
-        rw [setLIntegral_prod _ hMeas.aemeasurable]
-        exact hCut
+    have hMeas : Measurable (graphonKernel W) := measurable_subtype_coe.comp hW
+    have hBounds (z : I × I) : graphonKernel W z ∈ Icc (0 : ℝ) 1 := (W z.1 z.2).2
+    have hIntegrable : Integrable (graphonKernel W) ((volume : Measure I).prod volume) :=
+      Integrable.of_mem_Icc 0 1 hMeas.aemeasurable (Filter.Eventually.of_forall hBounds)
+    unfold KernelConnected
+    intro A hA hLeft hRight
+    have hCutIntegrable : IntegrableOn (graphonKernel W) (A ×ˢ Aᶜ)
+        ((volume : Measure I).prod volume) :=
+      hIntegrable.integrableOn
+    apply ENNReal.ofReal_pos.mp
+    calc
+      0 < ∫⁻ x in A, ∫⁻ y in Aᶜ, ENNReal.ofReal (graphonKernel W (x, y)) := by
+        change 0 < wpGraphonCutMass W A Aᶜ
+        exact hConn A hA hLeft hRight
+      _ = ∫⁻ z in A ×ˢ Aᶜ, ENNReal.ofReal (graphonKernel W z)
+          ∂((volume : Measure I).prod volume) := by
+        symm
+        exact setLIntegral_prod _ (ENNReal.measurable_ofReal.comp hMeas).aemeasurable
+      _ = ENNReal.ofReal (∫ z in A ×ˢ Aᶜ, graphonKernel W z
+          ∂((volume : Measure I).prod volume)) :=
+        (ofReal_integral_eq_lintegral_ofReal hCutIntegrable
+          (Filter.Eventually.of_forall fun z => (hBounds z).1)).symm
   have hDegreeTail : (fun t : ℝ => (volume : Measure I).real
       {x | graphonDegree volume W x ≤ t}) =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) := by
-    simpa only [wpGraphonTail, wpGraphonDegree, graphonDegree] using hTail
+    have hTailFn : (fun t : ℝ => (volume : Measure I).real
+        {x | graphonDegree volume W x ≤ t}) = wpGraphonTail W := by
+      funext t
+      rfl
+    rw [hTailFn]
+    exact hTail
   have hLaw (n : ℕ) : graphonCommonLaw n = wpGraphonLaw n := rfl
   -- These parameters supply the auxiliary ranks. The prefix and last stage are independent of them.
   let p : ∀ n, (Fin n → I) → I := fun _ _ => 0
