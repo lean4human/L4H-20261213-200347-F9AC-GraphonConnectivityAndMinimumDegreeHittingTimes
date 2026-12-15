@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d528ff791bade080b6047c38bb400e4bab98bb17994844802389b9a3041a3d61",
-      "source": {
-        "revision": "fb1b0dac6df97646a3531f94b6d7d7226692112e",
-        "path": "README.md",
-        "sha256": "e8b4a43a37d06aa44db244581ca62b35cf377a4ccbe7ca0ddc8569aedee34678",
-        "authors": [
-          "Constanza Gacitúa Fuentes",
-          "Marcos Kiwi",
-          "Matías Pavez-Signé"
-        ],
-        "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
-        "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process."
-      },
       "reading": {
         "en": {
           "statement": "Let $W$ be a fixed connected graphon with $\\lim_{t\\downarrow0}g_W(t)/t=0$. For every fixed integer $K\\ge2$, do the minimum-degree threshold $K$ and vertex $K$-connectivity first occur at the same step of the $W$-random graph process with probability tending to one? In the notation of the paper, is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{K\\text{-conn}}(W)=\\tau_K(W)\\bigr)=1?$$",
@@ -37,7 +23,45 @@
           "title": "图核随机图过程的高阶连通性与最小度命中时间重合",
           "value": "在满足度分布低尾条件的连通图核中，形式化同一随机边序下两个首次命中时间的重合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero prefix is edgeless and the last prefix is the host. The paper's saturated prefixes beyond the last step do not alter first hits. Simultaneous infinite hits count in extended equality and have asymptotically vanishing probability. The finite cases n ≤ K do not affect the limit.",
+        "correspondence": {
+          "conclusion": "The probability of a common finite first step for minimum degree ≥ K and vertex K-connectivity tends to one as n tends to infinity.",
+          "correspondence": "The independent host and priority marks give the paper's process. The two stage sets give the paper's properties on each prefix. Theorem 1.1(b) makes the probability of joint nonattainment vanish, yielding equivalence with the displayed extended-time equality limit.",
+          "definitions": "The graphon degree and lower tail come from pages 1–2. Section 1.2, pages 4–5, fixes the host order, degree hitting-time convention and cut connectedness. Section 4, page 17, gives the independent continuous priority realization. Section 5 fixes the two first hits for general K.",
+          "hypotheses": "A fixed symmetric measurable graphon has positive integral across every positive-measure cut and g_W(t) = o(t) as t decreases to zero. K is a fixed integer at least two.",
+          "reviewer": "site-review-fgjeQ2SiKQY5_8xZRdMyy4m2jIduR0iIuMk0XX-b6yc",
+          "scope": "Frozen revision 4 and the sourceRevision and targetDigest in this input. The old edit is limited to the proof field wrappers. This is a source-content review.",
+          "source_statement": "Conjecture 5.1, Section 5, page 29, of Gacitúa Fuentes, Kiwi and Pavez-Signé, Graphon hitting times: connectivity and minimum degree, arXiv:2611.33540v1, 24 November 2026."
+        },
+        "dependencies": "The frozen source imports Mathlib. The semantic correspondence uses graphon Borel representatives, finite iid uniforms and their uniform rank order, and the paper's Theorem 1.1(b). The pinned Trureturing references supply prior credit.",
+        "domains": "Unit-interval graphon and type law, real lower-tail cutoff, finite vertex set Fin n, unordered pairs Sym2, fixed natural K ≥ 2, and natural prefix indices 0 through the realized edge count.",
+        "evidence": {
+          "audit_sha256": "3f9f204b546fdfeae2a6ef1a30a0dce41f60120efcc10375666c7d2388092ee7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b65d589798bac2871017eed4d9138a76e04ff76538f1355e7dd952a3ae0a4e45"
+        },
+        "nonvacuity": "W = 1/2 satisfies both graphon hypotheses. For n = K+1 its complete host has positive probability and attains a common hit only upon completion.",
+        "preparer": "site-publication-fb1b0dac6df97646a3531f94b6d7d7226692112e",
+        "reviewer": "site-review-fgjeQ2SiKQY5_8xZRdMyy4m2jIduR0iIuMk0XX-b6yc",
+        "source_sha256": "e8b4a43a37d06aa44db244581ca62b35cf377a4ccbe7ca0ddc8569aedee34678",
+        "target_digest": "d528ff791bade080b6047c38bb400e4bab98bb17994844802389b9a3041a3d61"
+      },
+      "source": {
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page twenty-nine, Conjecture Five point One.",
+        "path": "README.md",
+        "prior_credit": "The paper asks this question for every fixed connectivity level at least two and proves the level-one case in Theorem One point Four. Trureturing contributors prove coincidence at every fixed level in the same ordered-host process.",
+        "revision": "fb1b0dac6df97646a3531f94b6d7d7226692112e",
+        "sha256": "e8b4a43a37d06aa44db244581ca62b35cf377a4ccbe7ca0ddc8569aedee34678"
+      },
+      "state": "ready",
+      "target_digest": "d528ff791bade080b6047c38bb400e4bab98bb17994844802389b9a3041a3d61"
     }
   }
 }
